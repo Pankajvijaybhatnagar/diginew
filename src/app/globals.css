@@ -25,6 +25,18 @@
   --color-brand-800: #944a08;
   --color-brand-900: #7a3e0b;
 
+  /* WhatsApp accent (WhatsPro section) */
+  --color-wa-50: #e9fbf0;
+  --color-wa-100: #c9f5d9;
+  --color-wa-300: #6fe39a;
+  --color-wa-400: #3ddc79;
+  --color-wa-500: #25d366;
+  --color-wa-600: #1da851;
+  --color-wa-700: #128c7e;
+  --color-wa-800: #0b6b5f;
+  --color-wa-900: #075e54;
+  --color-wa-chat: #efeae2;
+
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
   --animate-marquee: marquee 40s linear infinite;
@@ -369,4 +381,60 @@ body {
 @keyframes draw {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
+}
+
+/* ───────────────────────── WhatsPro section ───────────────────────── */
+@keyframes wa-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.wa-typing-dot { animation: wa-typing 1.2s ease-in-out infinite; }
+.wa-typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.wa-typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes wa-bubble {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.wa-bubble { animation: wa-bubble 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes wa-ring {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+.wa-ring { animation: wa-ring 2.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+.wa-chat-bg {
+  background-color: var(--color-wa-chat);
+  background-image: radial-gradient(rgba(7, 94, 84, 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.wa-border-glow {
+  background:
+    linear-gradient(var(--color-navy-900), var(--color-navy-900)) padding-box,
+    conic-gradient(from var(--wa-angle, 0deg), #25d366, #ff9908, #128c7e, #25d366) border-box;
+  border: 1.5px solid transparent;
+}
+@property --wa-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes wa-spin-angle { to { --wa-angle: 360deg; } }
+.wa-border-glow { animation: wa-spin-angle 6s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-typing-dot, .wa-bubble, .wa-ring, .wa-border-glow { animation: none; }
+}
+
+/* WhatsPro homepage showcase */
+@keyframes wa-orbit { to { transform: rotate(360deg); } }
+@keyframes wa-counter { to { transform: rotate(-360deg); } }
+.wa-orbit { animation: wa-orbit 36s linear infinite; }
+.wa-counter { animation: wa-counter 36s linear infinite; }
+@keyframes wa-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.wa-progress { transform-origin: left; animation: wa-progress 4.5s linear both; }
+@media (prefers-reduced-motion: reduce) {
+  .wa-orbit, .wa-counter, .wa-progress { animation: none; }
 }

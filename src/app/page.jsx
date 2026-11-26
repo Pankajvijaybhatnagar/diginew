@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2, Quote, Sparkles, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, MessageCircle, Quote, Sparkles, Star } from "lucide-react";
 import Counter from "@/components/Counter";
 import CTA from "@/components/CTA";
 import FAQ from "@/components/FAQ";
@@ -8,6 +8,7 @@ import Icon from "@/components/Icon";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import SipCalculator from "@/components/SipCalculator";
+import WhatsAppShowcase from "@/components/WhatsAppShowcase";
 import Ticker from "@/components/Ticker";
 import ProjectCard from "@/components/ProjectCard";
 import { Swoosh } from "@/components/PageHero";
@@ -33,6 +34,18 @@ export default function HomePage() {
 
         <div className="container-x relative grid items-center gap-16 py-20 lg:grid-cols-2 lg:py-28">
           <div>
+            <Link
+              href="/whatsapp-business-api"
+              className="page-enter group mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-wa-500/40 bg-wa-500/10 py-1 pl-1 pr-4 text-sm text-white/85 backdrop-blur transition hover:border-wa-400 hover:bg-wa-500/20"
+            >
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-wa-500 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                <MessageCircle className="h-3.5 w-3.5" /> New
+              </span>
+              <span className="truncate">
+                <strong className="font-semibold text-white">WhatsPro</strong> — WhatsApp Business API, a product of digi1xprt
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-wa-400 transition-transform group-hover:translate-x-1" />
+            </Link>
             <h1 className="split-auto text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
               <span className="eyebrow-dark page-enter mb-6 flex! w-fit">
                 <Sparkles className="h-3.5 w-3.5" /> digi1Xprt · IT • Finance • Share Market
@@ -73,6 +86,9 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      {/* ───────────── WHATSAPP BUSINESS API (WhatsPro) ───────────── */}
+      <WhatsAppShowcase />
 
       <Ticker />
 

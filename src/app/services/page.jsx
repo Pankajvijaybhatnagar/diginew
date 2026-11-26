@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageCircle, Sparkles } from "lucide-react";
 import CTA from "@/components/CTA";
 import Icon from "@/components/Icon";
 import PageHero from "@/components/PageHero";
@@ -61,6 +61,33 @@ export default function ServicesPage() {
               </Reveal>
             ))}
           </div>
+
+          {/* Featured product — WhatsPro */}
+          <Reveal className="mt-8" variant="zoom">
+            <Link
+              href="/whatsapp-business-api"
+              className="group relative flex flex-col gap-8 overflow-hidden rounded-[2rem] bg-gradient-to-br from-wa-700 via-wa-800 to-navy-950 p-8 text-white shadow-2xl shadow-wa-900/25 transition hover:-translate-y-1 sm:p-10 lg:flex-row lg:items-center"
+            >
+              <div className="grid-bg absolute inset-0 opacity-60" aria-hidden="true" />
+              <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-wa-400/25 blur-3xl" aria-hidden="true" />
+              <span className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-white text-wa-600 shadow-xl">
+                <MessageCircle className="h-10 w-10" />
+              </span>
+              <div className="relative flex-1">
+                <span className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-navy-900">
+                  <Sparkles className="h-3.5 w-3.5" /> Our Product · WhatsPro
+                </span>
+                <h2 className="mt-4 text-2xl font-bold sm:text-3xl">WhatsApp Business API</h2>
+                <p className="mt-2 max-w-2xl leading-relaxed text-white/75">
+                  Shared team inbox, bulk campaigns, templates, chatbots, flows, developer API and analytics — on Meta&apos;s
+                  official Cloud API. A product of digi1xprt, with plans from ₹999/month.
+                </p>
+              </div>
+              <span className="btn relative shrink-0 bg-white text-wa-800 group-hover:bg-brand-500 group-hover:text-navy-900">
+                Explore WhatsPro <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+          </Reveal>
         </div>
       </section>
 

@@ -60,6 +60,7 @@ export const navigation = [
       { label: "Digital Marketing", href: "/services/digital-marketing", note: "SEO, ads & social growth" },
       { label: "FinTech Solutions", href: "/services/fintech-solutions", note: "Trading, payments & lending tech" },
       { label: "ERP & CRM", href: "/services/erp-crm", note: "Custom business software" },
+      { label: "WhatsApp Business API", href: "/whatsapp-business-api", note: "WhatsPro — inbox, campaigns & chatbots" },
     ],
   },
   { label: "Financial Services", href: "/financial-services" },
@@ -575,3 +576,81 @@ export const faqs = [
 
 export const disclaimer =
   "Investments in securities market are subject to market risks. Read all the related documents carefully before investing. Past performance is not indicative of future returns. Registration granted by SEBI and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors. Market data shown on this website is for illustration only.";
+
+/* ───────────── WhatsPro — WhatsApp Business API (wa.digi1xprt.com) ───────────── */
+export const whatsapp = {
+  name: "WhatsPro",
+  tagline: "a product of digi1xprt",
+  url: "https://wa.digi1xprt.com",
+  register: "https://wa.digi1xprt.com/register",
+  login: "https://wa.digi1xprt.com/login",
+  eyebrow: "Official WhatsApp Business Platform (Cloud API)",
+  title: "Grow your business on",
+  highlight: "WhatsApp",
+  text: "Shared team inbox, bulk campaigns, chatbots, templates, flows and a developer API — everything you need to sell and support on WhatsApp.",
+  features: [
+    { icon: "inbox", title: "Shared team inbox", text: "Reply to every customer in real time with your whole team. Assign chats, send media, buttons and lists." },
+    { icon: "campaigns", title: "Bulk campaigns", text: "Broadcast approved templates to thousands of contacts with personalised variables and live delivery reports." },
+    { icon: "templates", title: "Template manager", text: "Create marketing, utility and OTP templates, track approval status and sync them from Meta." },
+    { icon: "bot", title: "Auto replies & chatbot", text: "Welcome messages, keyword replies and fallbacks — respond 24/7 automatically." },
+    { icon: "flows", title: "WhatsApp Flows", text: "Build forms, sign-ups and appointment booking right inside WhatsApp." },
+    { icon: "api", title: "Developer API & webhooks", text: "Send messages from your own apps with API keys and receive events on your webhook." },
+    { icon: "qr", title: "QR codes & profile", text: "Generate click-to-chat QR codes and manage your WhatsApp business profile." },
+    { icon: "analytics", title: "Analytics", text: "Track sent, delivered and read rates, conversation analytics and campaign performance." },
+    { icon: "shield", title: "Official Cloud API", text: "Built on Meta’s official WhatsApp Business Platform — no ban risk, green-tick ready." },
+  ],
+  pricingNote: "WhatsApp conversation charges from Meta are billed separately by Meta.",
+  // Prices from wa.digi1xprt.com/api/public/plans (per month). -1 = unlimited.
+  plans: [
+    {
+      name: "Starter",
+      description: "For small businesses getting started with WhatsApp",
+      price: { INR: 999, USD: 19 },
+      limits: { messages: 5000, numbers: 1, members: 3, contacts: 5000 },
+      permissions: { inbox: true, campaigns: true, csvImport: true, templates: true, autoReplies: true, flows: false, analytics: true, developerApi: false },
+      extras: [],
+    },
+    {
+      name: "Growth",
+      description: "For growing teams running campaigns at scale",
+      price: { INR: 2499, USD: 49 },
+      limits: { messages: 25000, numbers: 3, members: 10, contacts: 50000 },
+      permissions: { inbox: true, campaigns: true, csvImport: true, templates: true, autoReplies: true, flows: true, analytics: true, developerApi: true },
+      extras: [],
+      popular: true,
+    },
+    {
+      name: "Business",
+      description: "Unlimited scale for large businesses",
+      price: { INR: 5999, USD: 99 },
+      limits: { messages: -1, numbers: 10, members: -1, contacts: -1 },
+      permissions: { inbox: true, campaigns: true, csvImport: true, templates: true, autoReplies: true, flows: true, analytics: true, developerApi: true },
+      extras: ["Priority support"],
+    },
+  ],
+  featureCatalog: [
+    { key: "inbox", label: "Team inbox (chat with customers)" },
+    { key: "campaigns", label: "Bulk campaigns" },
+    { key: "csvImport", label: "CSV import (contacts and campaigns)" },
+    { key: "templates", label: "Template manager" },
+    { key: "autoReplies", label: "Auto replies / chatbot" },
+    { key: "flows", label: "WhatsApp Flows" },
+    { key: "analytics", label: "Analytics" },
+    { key: "developerApi", label: "Developer API, API keys and webhooks" },
+  ],
+  cta: {
+    title: "Ready to talk to your customers?",
+    text: "Connect your WhatsApp Business number in minutes.",
+    button: "Create your account",
+  },
+  links: [
+    { label: "Pricing", href: "https://wa.digi1xprt.com/#pricing" },
+    { label: "Terms & Conditions", href: "https://wa.digi1xprt.com/terms" },
+    { label: "Privacy Policy", href: "https://wa.digi1xprt.com/privacy-policy" },
+    { label: "Data Deletion", href: "https://wa.digi1xprt.com/data-deletion" },
+    { label: "Cancellation & Refunds", href: "https://wa.digi1xprt.com/refund-policy" },
+    { label: "Shipping & Delivery", href: "https://wa.digi1xprt.com/shipping-policy" },
+    { label: "Contact Us", href: "https://wa.digi1xprt.com/contact" },
+  ],
+  trademark: "WhatsApp is a trademark of Meta Platforms, Inc.",
+};

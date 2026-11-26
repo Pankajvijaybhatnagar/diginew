@@ -6,6 +6,7 @@ export default function sitemap() {
   const pages = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
     { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/whatsapp-business-api", priority: 0.9, changeFrequency: "monthly" },
     { path: "/financial-services", priority: 0.9, changeFrequency: "monthly" },
     { path: "/share-market", priority: 0.9, changeFrequency: "monthly" },
     { path: "/about", priority: 0.8, changeFrequency: "monthly" },
