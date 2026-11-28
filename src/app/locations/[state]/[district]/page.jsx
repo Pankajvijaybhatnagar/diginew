@@ -19,6 +19,19 @@ export function generateStaticParams() {
   return states.flatMap((s) => s.districts.map((d) => ({ state: s.slug, district: d.slug })));
 }
 
+// Unique ≤160-char description: adds as many local towns as fit, so no district gets truncated.
+function districtDescription(d, state) {
+  const start = `Website design, apps, SEO, ERP & financial planning in ${d.name}, ${state.name}.`;
+  const end = " Free consultation.";
+  let towns = [];
+  for (const t of d.towns.filter((t) => t !== d.name)) {
+    const next = `${start} Serving ${[...towns, t].join(", ")} & nearby.${end}`;
+    if (next.length > 160) break;
+    towns = [...towns, t];
+  }
+  return towns.length ? `${start} Serving ${towns.join(", ")} & nearby.${end}` : `${start}${end}`;
+}
+
 const officeFor = (d) => company.offices.find((o) => o.city.includes(d.office)) || company.offices[0];
 
 export async function generateMetadata({ params }) {
@@ -27,20 +40,14 @@ export async function generateMetadata({ params }) {
   const d = getDistrict(stateSlug, districtSlug);
   if (!state || !d) return {};
   return pageMetadata({
-    title: `IT Company & Website Development in ${d.name}, ${state.name}`,
-    description: `Website design, app development, SEO, ERP software & financial planning in ${d.name}, ${state.name}. Serving ${d.towns.slice(0, 3).join(", ")} & nearby. Free consultation.`,
+    title: `Website & IT Company in ${d.name}, ${state.name}`,
+    description: districtDescription(d, state),
     path: districtPath(stateSlug, districtSlug),
     keywords: [
-      `IT company in ${d.name}`,
       `website development company in ${d.name}`,
-      `website designer in ${d.name}`,
-      `app development company in ${d.name}`,
+      `IT company in ${d.name}`,
       `digital marketing agency in ${d.name}`,
-      `SEO services in ${d.name}`,
-      `software company in ${d.name}`,
       `financial advisor in ${d.name}`,
-      `mutual fund advisor in ${d.name}`,
-      ...d.towns.slice(0, 3).map((t) => `website development ${t}`),
     ],
   });
 }
@@ -60,7 +67,7 @@ export default async function DistrictPage({ params }) {
     <>
       <JsonLd
         data={[
-          locationWebPageSchema({ district: d, state, path, title: `IT Company & Website Development in ${d.name}, ${state.name}` }),
+          locationWebPageSchema({ district: d, state, path, title: `Website & IT Company in ${d.name}, ${state.name}` }),
           locationServiceSchema({ district: d, state, path, office }),
           faqSchema(faqs),
         ]}
@@ -108,7 +115,7 @@ export default async function DistrictPage({ params }) {
         <div className="container-x">
           <SectionHeading
             eyebrow={`Services in ${d.name}`}
-            title={`Everything your ${d.name} business needs to`}
+            title="Everything your business needs to"
             highlight="grow."
             text={`Technology, marketing and financial expertise for businesses and investors across ${d.name} district.`}
           />
@@ -122,7 +129,7 @@ export default async function DistrictPage({ params }) {
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
                     <Icon name={s.icon} className="h-6 w-6" />
                   </span>
-                  <h3 className="mt-5 text-lg font-bold">{s.title} in {d.name}</h3>
+                  <h3 className="mt-5 text-lg font-bold">{s.title}</h3>
                   <p className="mt-2 flex-1 text-sm text-navy-900/60">{s.text}</p>
                   <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600">
                     Learn more <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
@@ -195,7 +202,7 @@ export default async function DistrictPage({ params }) {
       {/* Why us */}
       <section className="section">
         <div className="container-x">
-          <SectionHeading eyebrow="Why digi1Xprt" title={`Why ${d.name} businesses`} highlight="choose us." />
+          <SectionHeading eyebrow="Why digi1Xprt" title="Why businesses" highlight="choose us." />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {whyUs.map((w, i) => (
               <Reveal key={w.title} delay={(i % 3) * 80}>
@@ -213,7 +220,7 @@ export default async function DistrictPage({ params }) {
       {/* FAQ */}
       <section className="section bg-navy-50/50">
         <div className="container-x max-w-4xl">
-          <SectionHeading eyebrow="FAQ" title={`Questions from ${d.name}`} highlight="clients." />
+          <SectionHeading eyebrow="FAQ" title="Frequently asked" highlight="questions." />
           <Reveal className="mt-12">
             <FAQ items={faqs} />
           </Reveal>
@@ -231,7 +238,7 @@ export default async function DistrictPage({ params }) {
                 href={districtPath(state.slug, n.slug)}
                 className="rounded-full border border-navy-900/15 px-5 py-2.5 text-sm font-semibold transition hover:border-brand-500 hover:bg-brand-50 hover:text-brand-600"
               >
-                IT Services in {n.name}
+                {n.name}
               </Link>
             ))}
             <Link
@@ -246,7 +253,7 @@ export default async function DistrictPage({ params }) {
 
       <section id="enquire" className="section scroll-mt-24 bg-navy-50/50">
         <div className="container-x max-w-4xl">
-          <SectionHeading eyebrow="Enquire Now" title="Start your project in" highlight={`${d.name}.`} />
+          <SectionHeading eyebrow="Enquire Now" title="Start your project" highlight="today." />
           <Reveal className="mt-12">
             <ContactForm defaultInterest="IT Services" />
           </Reveal>

@@ -10,7 +10,7 @@ import { milestones, stats, team, values } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About digi1Xprt – IT & Finance Company, Delhi & Kurukshetra",
+  title: "About digi1Xprt – IT & Finance Company in Delhi",
   description:
     "Meet digi1Xprt (Digi One Xprt): a technology, financial services and share-market company with offices in Old Rajender Nagar, Delhi and Kurukshetra, Haryana.",
   path: "/about",
@@ -23,7 +23,7 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About digi1Xprt"
-        title="We help businesses & investors"
+        title="About digi1Xprt — helping businesses & investors"
         highlight="Do Big."
         text="A new-age company where technology meets finance. We build digital products, plan wealth and decode markets — with one goal: your growth."
         crumbs={[{ label: "About" }]}

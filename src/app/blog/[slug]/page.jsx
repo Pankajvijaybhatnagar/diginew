@@ -81,6 +81,21 @@ export default async function BlogPostPage({ params }) {
               </Reveal>
             ))}
 
+            {content.links?.length > 0 && (
+              <Reveal className="mt-12 rounded-2xl border border-navy-900/10 bg-navy-50/60 p-6">
+                <h2 className="text-lg font-bold">Related services & reading</h2>
+                <ul className="mt-3 space-y-2">
+                  {content.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="inline-flex items-center gap-2 font-semibold text-brand-600 hover:underline">
+                        <ArrowRight className="h-4 w-4" /> {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
+
             {isMarket && (
               <p className="mt-12 rounded-2xl border border-brand-500/30 bg-brand-50 p-5 text-sm leading-relaxed text-navy-900/70">
                 <strong className="text-navy-900">Disclaimer:</strong> This article is for educational purposes only and is not

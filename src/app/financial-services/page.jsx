@@ -42,7 +42,7 @@ export default function FinancialServicesPage() {
     <>
       <PageHero
         eyebrow="Financial Services"
-        title="Plan today. Prosper tomorrow."
+        title="Financial planning & wealth advisory to help you"
         highlight="Do Big with your money."
         text="Goal-based, transparent financial planning — from your first SIP to a complete family wealth strategy."
         crumbs={[{ label: "Financial Services" }]}

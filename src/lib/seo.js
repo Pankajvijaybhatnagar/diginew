@@ -7,18 +7,14 @@ export const absoluteUrl = (path = "/") => `${siteUrl}${path === "/" ? "" : path
 // Common ways people type the brand name — used in schema `alternateName` and keywords.
 export const brandNames = ["digi1Xprt", "digi1xprt", "Digi1Xprt", "Digi 1 Xprt", "Digi One Xprt", "Digi1 Expert", "digixprt"];
 
+// Homepage-level keywords (used only as the default in layout.jsx, not added to every page).
 export const coreKeywords = [
   "digi1Xprt",
-  "digi1xprt company",
   "IT company in Delhi",
   "IT company in Kurukshetra",
-  "software company in Haryana",
-  "website development company Delhi",
-  "app development company Kurukshetra",
-  "financial services company Delhi",
-  "financial advisor Kurukshetra",
-  "share market advisory Delhi",
-  "stock market course Kurukshetra",
+  "website development company in Delhi",
+  "financial advisor in Kurukshetra",
+  "share market advisory in Delhi",
 ];
 
 /**
@@ -27,12 +23,35 @@ export const coreKeywords = [
  */
 const shareImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "digi1Xprt — IT, Financial & Share Market Solutions" };
 
+// Google shows ~60 characters of a title and ~160 of a description.
+const TITLE_MAX = 60;
+const DESC_MAX = 160;
+
+// Trim at a word boundary instead of letting Google cut mid-word.
+function clamp(text, max) {
+  if (!text || text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:–—-]+$/, "")}…`;
+}
+
 export function pageMetadata({ title, description, path = "/", keywords = [], type = "website", absoluteTitle = false, publishedTime }) {
-  const fullTitle = absoluteTitle ? title : `${title} | ${company.name}`;
+  // Add the " | digi1Xprt" brand suffix only when it still fits within 60 characters.
+  const branded = `${title} | ${company.name}`;
+  const useAbsolute = absoluteTitle || branded.length > TITLE_MAX;
+  const finalTitle = useAbsolute ? clamp(title, TITLE_MAX) : title;
+  const fullTitle = useAbsolute ? finalTitle : branded;
+  description = clamp(description, DESC_MAX);
+
+  if (process.env.NODE_ENV === "development" && (title.length > TITLE_MAX || description.length > DESC_MAX)) {
+    console.warn(`[seo] ${path}: title ${title.length}/${TITLE_MAX}, description ${description.length}/${DESC_MAX}`);
+  }
+
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: useAbsolute ? { absolute: finalTitle } : finalTitle,
     description,
-    keywords: [...new Set([...keywords, ...coreKeywords])],
+    // Only a few page-specific phrases. Repeating the same keyword list on every page
+    // is a spam signal for Bing, and Google ignores this tag.
+    keywords: [...new Set(keywords)].slice(0, 6),
     alternates: { canonical: path },
     openGraph: {
       title: fullTitle,

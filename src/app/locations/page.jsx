@@ -8,9 +8,9 @@ import { districtPath, states } from "@/data/locations";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Areas We Serve — IT & Financial Services Locations",
+  title: "Areas We Serve – Delhi NCR & Haryana",
   description:
-    "digi1Xprt serves businesses and investors across Delhi NCR and every district of Haryana with website development, apps, SEO, ERP software and financial planning.",
+    "Website development, apps, SEO, ERP software and financial planning for businesses and investors across Delhi NCR and all 22 districts of Haryana.",
   path: "/locations",
   keywords: ["IT company near me", "website development near me", "IT services Haryana districts"],
 });
@@ -20,8 +20,8 @@ export default function LocationsPage() {
     <>
       <PageHero
         eyebrow="Areas We Serve"
-        title="Local experts,"
-        highlight="wherever you are."
+        title="IT & financial services areas we serve —"
+        highlight="find your district."
         text="From our offices in Delhi and Kurukshetra we work with businesses and investors across North India. Find your district below."
         crumbs={[{ label: "Locations" }]}
       />

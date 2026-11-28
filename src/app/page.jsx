@@ -48,7 +48,7 @@ export default function HomePage() {
             </Link>
             <h1 className="split-auto text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
               <span className="eyebrow-dark page-enter mb-6 flex! w-fit">
-                <Sparkles className="h-3.5 w-3.5" /> digi1Xprt · IT • Finance • Share Market
+                <Sparkles className="h-3.5 w-3.5" /> IT, Finance &amp; Share Market Company in Delhi &amp; Kurukshetra
               </span>
               <SplitText text="Technology & Wealth," baseDelay={200} />
               <br />

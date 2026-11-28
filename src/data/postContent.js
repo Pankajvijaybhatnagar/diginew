@@ -2,6 +2,7 @@
 
 export const postContent = {
   "sip-vs-lumpsum": {
+    links: [{ href: "/financial-services", label: "Mutual fund & SIP planning with a financial advisor" }, { href: "/share-market", label: "Demat account & stock market guidance" }],
     keywords: ["SIP vs lump sum", "SIP investment", "mutual fund SIP India", "rupee cost averaging", "financial advisor Delhi"],
     sections: [
       {
@@ -41,6 +42,7 @@ export const postContent = {
   },
 
   "nextjs-for-business": {
+    links: [{ href: "/services/web-development", label: "Next.js website development services" }, { href: "/services/digital-marketing", label: "SEO & digital marketing services" }],
     keywords: ["Next.js development company", "website development company Delhi", "fast website SEO", "React website development India"],
     sections: [
       {
@@ -87,6 +89,7 @@ export const postContent = {
   },
 
   "risk-management-trading": {
+    links: [{ href: "/share-market", label: "Stock market training courses & advisory" }, { href: "/financial-services", label: "Goal-based financial planning" }],
     keywords: ["risk management in trading", "stop loss strategy", "position sizing", "stock market course Kurukshetra", "trading course Delhi"],
     sections: [
       {
@@ -129,6 +132,7 @@ export const postContent = {
   },
 
   "ai-in-finance": {
+    links: [{ href: "/services/ai-data-analytics", label: "AI & data analytics development" }, { href: "/services/fintech-solutions", label: "FinTech software development" }],
     keywords: ["AI in finance", "AI development company Delhi", "fintech AI solutions", "fraud detection AI", "robo advisory"],
     sections: [
       {
@@ -176,6 +180,7 @@ export const postContent = {
   },
 
   "tax-saving-guide": {
+    links: [{ href: "/financial-services", label: "Tax planning & ELSS investment advice" }, { href: "/blog/sip-vs-lumpsum", label: "SIP vs lump sum: which suits you?" }],
     keywords: ["tax saving options India", "tax planning Delhi", "ELSS tax saving", "NPS tax benefit", "old vs new tax regime"],
     sections: [
       {
@@ -216,6 +221,7 @@ export const postContent = {
   },
 
   "ipo-checklist": {
+    links: [{ href: "/share-market", label: "IPO advisory & equity research" }, { href: "/blog/risk-management-trading", label: "5 risk management rules for traders" }],
     keywords: ["IPO checklist", "how to read DRHP", "IPO investment tips India", "IPO advisory Delhi", "share market advisor"],
     sections: [
       {

@@ -7,7 +7,7 @@ import { company, jobs, perks, values } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Careers – IT & Finance Jobs in Delhi and Kurukshetra",
+  title: "IT & Finance Jobs in Delhi & Kurukshetra",
   description: "Join digi1Xprt. Open roles for developers, DevOps engineers, equity research analysts, relationship managers and digital marketers in Delhi and Kurukshetra.",
   path: "/careers",
   keywords: ["IT jobs in Kurukshetra", "developer jobs Delhi", "finance jobs Delhi", "digi1Xprt careers"],
@@ -18,7 +18,7 @@ export default function CareersPage() {
     <>
       <PageHero
         eyebrow="Careers"
-        title="Build your career."
+        title="Careers at digi1Xprt — build your career,"
         highlight="Do Big with us."
         text="Join a fast-growing team where engineers, analysts and advisors work side by side on meaningful problems."
         crumbs={[{ label: "Careers" }]}

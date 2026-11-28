@@ -9,7 +9,7 @@ import { itServices, process, techStack } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "IT Services – Web, App, Cloud & AI in Delhi",
+  title: "IT Services Company in Delhi & Kurukshetra",
   description:
     "Websites, mobile apps, cloud, AI, cyber security, digital marketing, fintech and ERP from digi1Xprt — IT company in Delhi and Kurukshetra.",
   path: "/services",
@@ -21,7 +21,7 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="IT Services"
-        title="Technology solutions built to"
+        title="IT services & software development built to"
         highlight="Do Big."
         text="From your first website to enterprise-grade fintech platforms — we design, build, secure and scale digital products that move your business forward."
         crumbs={[{ label: "IT Services" }]}

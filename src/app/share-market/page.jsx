@@ -12,7 +12,7 @@ import JsonLd from "@/components/JsonLd";
 import { courseSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Stock Market Course & Advisory – Delhi, Kurukshetra",
+  title: "Stock Market Course & Advisory in Delhi",
   description:
     "Equity research, demat account support, F&O education, IPO guidance, portfolio review and stock market training courses by digi1Xprt in Delhi and Kurukshetra.",
   path: "/share-market",
@@ -33,8 +33,8 @@ export default function ShareMarketPage() {
       <JsonLd data={courses.map(courseSchema)} />
       <PageHero
         eyebrow="Share Market"
-        title="Invest with research."
-        highlight="Trade with discipline."
+        title="Share market advisory & courses — invest with research,"
+        highlight="trade with discipline."
         text="Equity research, demat support, IPO guidance and hands-on market education — everything you need to participate in the markets confidently."
         crumbs={[{ label: "Share Market" }]}
       >

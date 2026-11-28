@@ -19,7 +19,7 @@ export default function PortfolioPage() {
     <>
       <PageHero
         eyebrow="Portfolio"
-        title="Work that helps our clients"
+        title="Our portfolio — IT projects that help clients"
         highlight="Do Big."
         text="A selection of products and platforms we've designed, built and scaled across fintech, healthcare, retail and education."
         crumbs={[{ label: "Portfolio" }]}

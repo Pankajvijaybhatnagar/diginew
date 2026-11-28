@@ -8,7 +8,7 @@ import { posts } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Insights – Tech, Finance & Stock Market Articles",
+  title: "Tech, Finance & Stock Market Insights",
   description: "Practical articles from digi1Xprt on websites and software, mutual funds and tax planning, IPOs and trading risk management.",
   path: "/blog",
   keywords: ["finance blog India", "stock market tips", "technology blog", "investment guide India"],
@@ -27,8 +27,8 @@ export default function BlogPage() {
     <>
       <PageHero
         eyebrow="Insights"
-        title="Ideas on tech, money &"
-        highlight="markets."
+        title="Insights on technology, personal finance &"
+        highlight="the stock market."
         text="Practical, jargon-free articles from our engineers, financial planners and market analysts."
         crumbs={[{ label: "Insights" }]}
       />

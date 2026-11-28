@@ -19,8 +19,8 @@ export async function generateMetadata({ params }) {
   const state = getState(slug);
   if (!state) return {};
   return pageMetadata({
-    title: `IT Company & Website Development in ${state.name} — All Districts`,
-    description: `Website development, apps, SEO, ERP software and financial planning across all ${state.districts.length} districts of ${state.name}: ${state.districts.slice(0, 6).map((d) => d.name).join(", ")} and more.`,
+    title: `IT & Website Company in ${state.name} – All Districts`,
+    description: `Website development, apps, SEO, ERP and financial planning across all ${state.districts.length} districts of ${state.name}, including ${state.districts.slice(0, 4).map((d) => d.name).join(", ")}.`,
     path: `/locations/${state.slug}`,
     keywords: [`IT company in ${state.name}`, `website development company in ${state.name}`, `digital marketing agency ${state.name}`, `software company ${state.name}`],
   });
@@ -55,9 +55,9 @@ export default async function StatePage({ params }) {
                       className="group flex h-full flex-col rounded-3xl border border-navy-900/10 bg-white p-7 transition hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-xl"
                     >
                       <span className="flex items-center gap-2 text-sm font-semibold text-brand-600">
-                        <MapPin className="h-4 w-4" /> {d.name}
+                        <MapPin className="h-4 w-4" /> {d.towns.slice(0, 3).join(" · ")}
                       </span>
-                      <h3 className="mt-3 text-xl font-bold">IT &amp; Financial Services in {d.name}</h3>
+                      <h3 className="mt-3 text-xl font-bold">{d.name}</h3>
                       <p className="mt-2 flex-1 text-sm text-navy-900/60">{d.industries.slice(0, 3).join(" · ")}</p>
                       <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold">
                         View {d.name} page <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />

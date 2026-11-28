@@ -4,9 +4,9 @@ import { WhatsAppPricing } from "@/components/WhatsAppSection";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "WhatsApp Business API – WhatsPro by digi1xprt",
+  title: "WhatsApp Business API Provider in India",
   description:
-    "WhatsPro by digi1xprt: official WhatsApp Business Platform (Cloud API) with shared team inbox, bulk campaigns, templates, chatbots, flows, developer API and analytics. Plans from ₹999/month.",
+    "Official WhatsApp Business API by digi1Xprt: team inbox, bulk campaigns, chatbots, templates and analytics. Plans from ₹999/month. Free demo.",
   path: "/whatsapp-business-api",
   keywords: [
     "WhatsApp Business API",

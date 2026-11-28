@@ -114,6 +114,7 @@ export const pillars = [
 export const itServices = [
   {
     slug: "web-development",
+    seoTitle: "Website Development Company in Delhi & Haryana",
     keywords: ["website development company in Delhi", "web development company in Kurukshetra", "website designing company in Haryana", "Next.js development company India", "e-commerce website development Delhi"],
     title: "Web Development",
     icon: "globe",
@@ -132,6 +133,7 @@ export const itServices = [
   },
   {
     slug: "mobile-app-development",
+    seoTitle: "Mobile App Development Company in Delhi",
     keywords: ["mobile app development company in Delhi", "app development company in Kurukshetra", "Android app development Haryana", "iOS app developers India", "Flutter app development company"],
     title: "Mobile App Development",
     icon: "smartphone",
@@ -150,6 +152,7 @@ export const itServices = [
   },
   {
     slug: "cloud-devops",
+    seoTitle: "Cloud & DevOps Services in Delhi & Haryana",
     keywords: ["cloud services company in Delhi", "AWS consulting partner India", "DevOps services company Haryana", "cloud migration services India", "Kubernetes consulting Delhi"],
     title: "Cloud & DevOps",
     icon: "cloud",
@@ -168,6 +171,7 @@ export const itServices = [
   },
   {
     slug: "ai-data-analytics",
+    seoTitle: "AI & Data Analytics Company in Delhi",
     keywords: ["AI development company in Delhi", "machine learning company India", "AI chatbot development Haryana", "data analytics services Delhi", "Power BI dashboard services India"],
     title: "AI & Data Analytics",
     icon: "brain",
@@ -186,6 +190,7 @@ export const itServices = [
   },
   {
     slug: "cyber-security",
+    seoTitle: "Cyber Security & VAPT Services in Delhi",
     keywords: ["cyber security company in Delhi", "VAPT services India", "penetration testing company Haryana", "ISO 27001 consultants Delhi", "website security audit India"],
     title: "Cyber Security",
     icon: "shield",
@@ -204,6 +209,7 @@ export const itServices = [
   },
   {
     slug: "digital-marketing",
+    seoTitle: "SEO & Digital Marketing Agency in Delhi",
     keywords: ["digital marketing agency in Delhi", "SEO company in Kurukshetra", "digital marketing company Haryana", "Google Ads agency Delhi", "social media marketing agency India"],
     title: "Digital Marketing",
     icon: "megaphone",
@@ -222,6 +228,7 @@ export const itServices = [
   },
   {
     slug: "fintech-solutions",
+    seoTitle: "FinTech Software Development Company",
     keywords: ["fintech software development company India", "trading platform development Delhi", "payment gateway integration company", "loan management software India", "stock market app development"],
     title: "FinTech Solutions",
     icon: "candlestick",
@@ -240,6 +247,7 @@ export const itServices = [
   },
   {
     slug: "erp-crm",
+    seoTitle: "Custom ERP & CRM Software Company in Delhi",
     keywords: ["ERP software company in Delhi", "custom CRM development India", "ERP development company Haryana", "Odoo implementation partner Delhi", "HRMS software development India"],
     title: "ERP & CRM",
     icon: "layers",
@@ -585,8 +593,8 @@ export const whatsapp = {
   register: "https://wa.digi1xprt.com/register",
   login: "https://wa.digi1xprt.com/login",
   eyebrow: "Official WhatsApp Business Platform (Cloud API)",
-  title: "Grow your business on",
-  highlight: "WhatsApp",
+  title: "Grow your business with the",
+  highlight: "WhatsApp Business API",
   text: "Shared team inbox, bulk campaigns, chatbots, templates, flows and a developer API — everything you need to sell and support on WhatsApp.",
   features: [
     { icon: "inbox", title: "Shared team inbox", text: "Reply to every customer in real time with your whole team. Assign chats, send media, buttons and lists." },

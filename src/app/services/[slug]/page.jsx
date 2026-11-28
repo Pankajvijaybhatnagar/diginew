@@ -7,7 +7,8 @@ import Icon from "@/components/Icon";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
-import { itServices, process } from "@/data/site";
+import { itServices, posts, process } from "@/data/site";
+import { postContent } from "@/data/postContent";
 import JsonLd from "@/components/JsonLd";
 import { pageMetadata, serviceSchema } from "@/lib/seo";
 
@@ -20,8 +21,8 @@ export async function generateMetadata({ params }) {
   const service = itServices.find((s) => s.slug === slug);
   if (!service) return {};
   return pageMetadata({
-    title: `${service.title} Company in Delhi & Kurukshetra`,
-    description: `${service.short} digi1Xprt — Delhi & Kurukshetra.`,
+    title: service.seoTitle || `${service.title} Company in Delhi`,
+    description: `${service.short} Free consultation in Delhi & Kurukshetra.`,
     path: `/services/${service.slug}`,
     keywords: service.keywords,
   });
@@ -33,6 +34,8 @@ export default async function ServiceDetailPage({ params }) {
   if (!service) notFound();
 
   const others = itServices.filter((s) => s.slug !== slug);
+  // Blog posts that link to this service — reciprocal internal links.
+  const relatedPosts = posts.filter((p) => postContent[p.slug]?.links?.some((l) => l.href === `/services/${slug}`));
 
   return (
     <>
@@ -41,7 +44,8 @@ export default async function ServiceDetailPage({ params }) {
       />
       <PageHero
         eyebrow="IT Services"
-        title={service.title}
+        title={`${service.title} company in`}
+        highlight="Delhi & Kurukshetra."
         text={service.intro}
         crumbs={[{ label: "IT Services", href: "/services" }, { label: service.title }]}
       >
@@ -106,6 +110,18 @@ export default async function ServiceDetailPage({ params }) {
                 ))}
               </ul>
             </div>
+            {relatedPosts.length > 0 && (
+              <div className="rounded-3xl border border-navy-900/10 bg-white p-7">
+                <h3 className="text-lg font-bold">Related insights</h3>
+                <ul className="mt-4 space-y-3">
+                  {relatedPosts.map((p) => (
+                    <li key={p.slug}>
+                      <Link href={`/blog/${p.slug}`} className="font-semibold leading-snug hover:text-brand-600">{p.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <div className="rounded-3xl bg-brand-500 p-7 text-navy-900">
               <h3 className="text-xl font-bold">Need a custom quote?</h3>
               <p className="mt-2 text-sm text-navy-900/75">Tell us about your project and get a detailed proposal within 48 hours.</p>

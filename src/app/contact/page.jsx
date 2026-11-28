@@ -31,7 +31,7 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Let's start something"
+        title="Contact digi1Xprt — let's start something"
         highlight="big together."
         text="Tell us about your project, financial goals or market questions. Our experts usually respond within one business day."
         crumbs={[{ label: "Contact" }]}
