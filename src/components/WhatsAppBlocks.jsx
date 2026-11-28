@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import { PhoneMockup, WaLogo, featureIcons } from "@/components/WhatsAppSection";
 import { whatsapp as wa } from "@/data/site";
+import WhatsProLogo from "@/components/WhatsProLogo";
 
 const ext = { target: "_blank", rel: "noopener" };
 
@@ -17,9 +18,9 @@ export function ProductBadge() {
       {...ext}
       className="group inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] py-2 pl-2 pr-4 transition hover:border-wa-500/50"
     >
-      <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-wa-400 to-wa-700 text-white shadow-lg shadow-wa-500/30">
+      <span className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-white shadow-lg shadow-wa-500/30">
         <span className="wa-ring absolute inset-0 rounded-xl border-2 border-wa-400" aria-hidden="true" />
-        <WaLogo className="h-6 w-6" />
+        <WhatsProLogo className="h-8 w-auto" priority />
       </span>
       <span>
         <span className="block text-base font-extrabold leading-none tracking-tight">{wa.name}</span>
@@ -202,7 +203,7 @@ export function WhatsAppCTA() {
             <WaLogo className="absolute -bottom-10 -left-10 h-56 w-56 text-white/[0.06]" />
             <WaLogo className="absolute -right-8 -top-8 h-40 w-40 text-white/[0.06]" />
             <div className="relative">
-              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-wa-600 shadow-xl"><WaLogo className="h-9 w-9" /></span>
+              <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-white shadow-xl"><WhatsProLogo className="h-14 w-auto" /></span>
               <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">{wa.cta.title}</h2>
               <p className="mx-auto mt-4 max-w-xl text-lg text-white/80">{wa.cta.text}</p>
               <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
