@@ -4,7 +4,6 @@ import Logo from "./Logo";
 import Reveal from "./Reveal";
 import NewsletterForm from "./NewsletterForm";
 import { company, disclaimer, itServices } from "@/data/site";
-
 const quickLinks = [
   { label: "About Us", href: "/about" },
   { label: "Financial Services", href: "/financial-services" },

@@ -29,7 +29,7 @@ const script = [
   { from: "out", text: "Hi Rahul 👋 Yes, it's in stock! How would you like to continue?", buttons: ["View catalogue", "Talk to an agent"], bot: true },
   { from: "in", text: "Talk to an agent" },
   { from: "typing" },
-  { from: "out", text: "Hi, I'm Neha from sales 😊 Your order link is ready — 10% off today!", buttons: ["Pay now"] },
+  { from: "out", text: "Hi, this is the digi1xprt sales team 😊 Your order link is ready — 10% off today!", buttons: ["Pay now"] },
   { from: "in", text: "Done! Thank you 🙌" },
 ];
 
@@ -162,7 +162,7 @@ export function PhoneMockup() {
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-500 text-navy-900">
           <Users className="h-3.5 w-3.5" />
         </span>
-        Chat assigned to Neha
+        Chat assigned to an agent
       </div>
     </div>
   );

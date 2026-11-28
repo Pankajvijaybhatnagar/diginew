@@ -1,5 +1,6 @@
 import { itServices, posts } from "@/data/site";
 import { absoluteUrl } from "@/lib/seo";
+import { districtPath, states } from "@/data/locations";
 
 export default function sitemap() {
   const now = new Date();
@@ -22,6 +23,11 @@ export default function sitemap() {
   return [
     ...pages.map((p) => ({ url: absoluteUrl(p.path), lastModified: now, changeFrequency: p.changeFrequency, priority: p.priority })),
     ...itServices.map((s) => ({ url: absoluteUrl(`/services/${s.slug}`), lastModified: now, changeFrequency: "monthly", priority: 0.85 })),
+    { url: absoluteUrl("/locations"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    ...states.map((s) => ({ url: absoluteUrl(`/locations/${s.slug}`), lastModified: now, changeFrequency: "monthly", priority: 0.8 })),
+    ...states.flatMap((s) =>
+      s.districts.map((d) => ({ url: absoluteUrl(districtPath(s.slug, d.slug)), lastModified: now, changeFrequency: "monthly", priority: 0.8 }))
+    ),
     ...posts.map((p) => ({ url: absoluteUrl(`/blog/${p.slug}`), lastModified: new Date(p.date), changeFrequency: "yearly", priority: 0.6 })),
   ];
 }

@@ -209,3 +209,44 @@ export function articleSchema(post) {
     inLanguage: "en-IN",
   };
 }
+
+// Location landing page: a ProfessionalService that serves a specific district,
+// linked to the real office that handles it (no fake local address).
+export function locationServiceSchema({ district, state, path, office }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${absoluteUrl(path)}#service`,
+    name: `${company.name} — IT, Digital Marketing & Financial Services in ${district.name}`,
+    description: district.intro,
+    url: absoluteUrl(path),
+    image: `${siteUrl}/logo.png`,
+    telephone: company.phone,
+    email: company.email,
+    priceRange: "₹₹",
+    address: postalAddress(office),
+    areaServed: [
+      { "@type": "AdministrativeArea", name: `${district.name} district, ${state.name}` },
+      ...district.towns.map((t) => ({ "@type": "City", name: t })),
+    ],
+    parentOrganization: { "@id": orgId },
+  };
+}
+
+// WebPage schema for answer engines: `speakable` points AI/voice assistants at
+// the short answer block, `about` ties the page to the place it covers.
+export function locationWebPageSchema({ district, state, path, title }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${absoluteUrl(path)}#webpage`,
+    url: absoluteUrl(path),
+    name: title,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${siteUrl}/#website` },
+    about: { "@type": "AdministrativeArea", name: `${district.name}, ${state.name}, India` },
+    mainEntity: { "@id": `${absoluteUrl(path)}#service` },
+    speakable: { "@type": "SpeakableSpecification", cssSelector: ["#quick-answer"] },
+    dateModified: new Date().toISOString().slice(0, 10),
+  };
+}
